@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Website Flowchart — Site Architecture Plan</title>
+    <meta name="description" content="Interactive flowchart showing the complete architecture and page flow of a restaurant website.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Animated Background Particles -->
+    <div class="bg-particles" id="particles"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-glow"></div>
+        <div class="header-content">
+            <div class="logo-icon">🍽️</div>
+            <h1>Restaurant Website Flowchart</h1>
+            <p class="subtitle">Complete Site Architecture & Page Flow Plan</p>
+        </div>
+    </header>
+
+    <!-- Legend -->
+    <div class="legend">
+        <div class="legend-item">
+            <span class="legend-dot legend-dot--main"></span>
+            <span>Main Page</span>
+        </div>
+        <div class="legend-item">
+            <span class="legend-dot legend-dot--section"></span>
+            <span>Section / Feature</span>
+        </div>
+        <div class="legend-item">
+            <span class="legend-dot legend-dot--sub"></span>
+            <span>Sub-Page</span>
+        </div>
+        <div class="legend-item">
+            <span class="legend-dot legend-dot--action"></span>
+            <span>User Action</span>
+        </div>
+    </div>
+
+    <!-- Flowchart Container -->
+    <div class="flowchart-wrapper">
+        <svg class="connector-svg" id="connectorSvg"></svg>
+
+        <div class="flowchart" id="flowchart">
+
+            <!-- ===== LEVEL 0: HOME ===== -->
+            <div class="flow-level level-0">
+                <div class="flow-node node-main" id="node-home" data-label="Home Page">
+                    <div class="node-icon">🏠</div>
+                    <div class="node-title">Home Page</div>
+                    <div class="node-desc">Landing page — first impression</div>
+                    <ul class="node-details">
+                        <li>Hero Banner with CTA</li>
+                        <li>Navigation Bar</li>
+                        <li>Featured Dishes</li>
+                        <li>Testimonials</li>
+                        <li>Footer</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- ===== LEVEL 1: Main Sections ===== -->
+            <div class="flow-level level-1">
+
+                <div class="flow-node node-section" id="node-menu" data-label="Menu">
+                    <div class="node-icon">📋</div>
+                    <div class="node-title">Menu</div>
+                    <div class="node-desc">Browse all dishes</div>
+                    <ul class="node-details">
+                        <li>Category Filter</li>
+                        <li>Dish Cards with Images</li>
+                        <li>Price & Description</li>
+                        <li>Dietary Labels</li>
+                    </ul>
+                </div>
+
+                <div class="flow-node node-section" id="node-about" data-label="About Us">
+                    <div class="node-icon">ℹ️</div>
+                    <div class="node-title">About Us</div>
+                    <div class="node-desc">Story & team</div>
+                    <ul class="node-details">
+                        <li>Restaurant Story</li>
+                        <li>Chef Profiles</li>
+                        <li>Mission & Values</li>
+                        <li>Gallery</li>
+                    </ul>
+                </div>
+
+                <div class="flow-node node-section" id="node-reservation" data-label="Reservation">
+                    <div class="node-icon">📅</div>
+                    <div class="node-title">Reservation</div>
+                    <div class="node-desc">Book a table</div>
+                    <ul class="node-details">
+                        <li>Date & Time Picker</li>
+                        <li>Party Size</li>
+                        <li>Contact Info Form</li>
+                        <li>Special Requests</li>
+                    </ul>
+                </div>
+
+                <div class="flow-node node-section" id="node-order" data-label="Online Order">
+                    <div class="node-icon">🛒</div>
+                    <div class="node-title">Online Order</div>
+                    <div class="node-desc">Delivery & takeaway</div>
+                    <ul class="node-details">
+                        <li>Menu Selection</li>
+                        <li>Add to Cart</li>
+                        <li>Delivery / Pickup</li>
+                        <li>Payment Gateway</li>
+                    </ul>
+                </div>
+
+                <div class="flow-node node-section" id="node-contact" data-label="Contact">
+                    <div class="node-icon">📞</div>
+                    <div class="node-title">Contact</div>
+                    <div class="node-desc">Get in touch</div>
+                    <ul class="node-details">
+                        <li>Contact Form</li>
+                        <li>Map & Directions</li>
+                        <li>Phone & Email</li>
+                        <li>Social Media Links</li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- ===== LEVEL 2: Sub-Pages ===== -->
+            <div class="flow-level level-2">
+
+                <!-- Menu sub-pages -->
+                <div class="flow-node node-sub" id="node-appetizers" data-label="Appetizers" data-parent="node-menu">
+                    <div class="node-icon">🥗</div>
+                    <div class="node-title">Appetizers</div>
+                    <div class="node-desc">Starters & salads</div>
+                </div>
+
+                <div class="flow-node node-sub" id="node-mains" data-label="Main Courses" data-parent="node-menu">
+                    <div class="node-icon">🍖</div>
+                    <div class="node-title">Main Courses</div>
+                    <div class="node-desc">Signature dishes</div>
+                </div>
+
+                <div class="flow-node node-sub" id="node-desserts" data-label="Desserts" data-parent="node-menu">
+                    <div class="node-icon">🍰</div>
+                    <div class="node-title">Desserts</div>
+                    <div class="node-desc">Sweet endings</div>
+                </div>
+
+                <div class="flow-node node-sub" id="node-drinks" data-label="Drinks" data-parent="node-menu">
+                    <div class="node-icon">🍹</div>
+                    <div class="node-title">Drinks</div>
+                    <div class="node-desc">Beverages & cocktails</div>
+                </div>
+
+                <!-- Reservation sub-pages -->
+                <div class="flow-node node-action" id="node-confirm" data-label="Confirmation" data-parent="node-reservation">
+                    <div class="node-icon">✅</div>
+                    <div class="node-title">Confirmation</div>
+                    <div class="node-desc">Booking confirmed</div>
+                </div>
+
+                <!-- Order sub-pages -->
+                <div class="flow-node node-sub" id="node-cart" data-label="Cart" data-parent="node-order">
+                    <div class="node-icon">🧾</div>
+                    <div class="node-title">Cart</div>
+                    <div class="node-desc">Review order items</div>
+                </div>
+
+                <div class="flow-node node-action" id="node-checkout" data-label="Checkout" data-parent="node-order">
+                    <div class="node-icon">💳</div>
+                    <div class="node-title">Checkout</div>
+                    <div class="node-desc">Payment & address</div>
+                </div>
+
+                <!-- Contact sub-pages -->
+                <div class="flow-node node-action" id="node-feedback" data-label="Feedback" data-parent="node-contact">
+                    <div class="node-icon">⭐</div>
+                    <div class="node-title">Feedback</div>
+                    <div class="node-desc">Reviews & ratings</div>
+                </div>
+
+            </div>
+
+            <!-- ===== LEVEL 3: Final Actions ===== -->
+            <div class="flow-level level-3">
+
+                <div class="flow-node node-action" id="node-dish-detail" data-label="Dish Detail" data-parent="node-mains">
+                    <div class="node-icon">🔍</div>
+                    <div class="node-title">Dish Detail</div>
+                    <div class="node-desc">Full info, photos & add to cart</div>
+                </div>
+
+                <div class="flow-node node-action" id="node-order-success" data-label="Order Success" data-parent="node-checkout">
+                    <div class="node-icon">🎉</div>
+                    <div class="node-title">Order Success</div>
+                    <div class="node-desc">Tracking & receipt</div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Building Blocks Section -->
+    <section class="blocks-section">
+        <div class="blocks-intro">
+            <h2 class="section-heading">It's Not Just About the Content</h2>
+            <p class="blocks-subtitle">Building a website goes beyond deciding <strong>what pages to have</strong>. You also need to plan <strong>how each page looks and feels</strong> — the <em>UI building blocks</em> that make up every page. Here are the essential components used across a restaurant website:</p>
+        </div>
+
+        <div class="blocks-grid">
+
+            <div class="block-card" data-block="hero">
+                <div class="block-icon">🖼️</div>
+                <h3 class="block-name">Hero Section</h3>
+                <p class="block-desc">The large, eye-catching banner at the top of the page with a headline, background image, and a call-to-action button like "Reserve a Table".</p>
+                <div class="block-used">
+                    <span class="block-tag">Home</span>
+                    <span class="block-tag">About</span>
+                </div>
+                <div class="block-click-hint">👆 Click to see example</div>
+            </div>
+
+            <div class="block-card" data-block="navbar">
+                <div class="block-icon">🧭</div>
+                <h3 class="block-name">Navigation Bar</h3>
+                <p class="block-desc">The menu at the top of every page that lets users jump between sections — Home, Menu, Reservation, Contact, etc.</p>
+                <div class="block-used">
+                    <span class="block-tag">Every Page</span>
+                </div>
+                <div class="block-click-hint">👆 Click to see example</div>
+            </div>
+
+            <div class="block-card" data-block="cards">
+                <div class="block-icon">🃏</div>
+                <h3 class="block-name">Cards</h3>
+                <p class="block-desc">Reusable boxes that display information like dish names, photos, prices, or team members in a clean, organized grid layout.</p>
+                <div class="block-used">
+                    <span class="block-tag">Menu</span>
+                    <span class="block-tag">About</span>
+                    <span class="block-tag">Order</span>
+                </div>
+                <div class="block-click-hint">👆 Click to see example</div>
+            </div>
+
+            <div class="block-card" data-block="forms">
+                <div class="block-icon">📝</div>
+                <h3 class="block-name">Forms</h3>
+                <p class="block-desc">Input fields where users fill in details — like booking a table (name, date, time) or sending a message through the contact page.</p>
+                <div class="block-used">
+                    <span class="block-tag">Reservation</span>
+                    <span class="block-tag">Contact</span>
+                    <span class="block-tag">Order</span>
+                </div>
+                <div class="block-click-hint">👆 Click to see example</div>
+            </div>
+
+            <div class="block-card" data-block="buttons">
+                <div class="block-icon">🔘</div>
+                <h3 class="block-name">Buttons &amp; CTAs</h3>
+                <p class="block-desc">Clickable elements that guide the user to take action — "Order Now", "Book a Table", "View Menu", "Submit" — the driving force of interaction.</p>
+                <div class="block-used">
+                    <span class="block-tag">Every Page</span>
+                </div>
+                <div class="block-click-hint">👆 Click to see example</div>
+            </div>
+
+            <div class="block-card" data-block="footer">
+                <div class="block-icon">🏗️</div>
+                <h3 class="block-name">Footer</h3>
+                <p class="block-desc">The bottom section of every page containing address, phone number, opening hours, social media links, and copyright info.</p>
+                <div class="block-used">
+                    <span class="block-tag">Every Page</span>
+                </div>
+                <div class="block-click-hint">👆 Click to see example</div>
+            </div>
+
+            <div class="block-card" data-block="testimonials">
+                <div class="block-icon">⭐</div>
+                <h3 class="block-name">Testimonials</h3>
+                <p class="block-desc">Customer reviews and ratings displayed with quotes, names, and star ratings to build trust and credibility with new visitors.</p>
+                <div class="block-used">
+                    <span class="block-tag">Home</span>
+                    <span class="block-tag">About</span>
+                </div>
+                <div class="block-click-hint">👆 Click to see example</div>
+            </div>
+
+            <div class="block-card" data-block="map">
+                <div class="block-icon">🗺️</div>
+                <h3 class="block-name">Map &amp; Location</h3>
+                <p class="block-desc">An embedded Google Map showing the restaurant location, with address info and directions to help customers find you.</p>
+                <div class="block-used">
+                    <span class="block-tag">Contact</span>
+                    <span class="block-tag">Home</span>
+                </div>
+                <div class="block-click-hint">👆 Click to see example</div>
+            </div>
+
+            <div class="block-card" data-block="gallery">
+                <div class="block-icon">🖼️</div>
+                <h3 class="block-name">Image Gallery</h3>
+                <p class="block-desc">A visual showcase of the restaurant's interior, dishes, and atmosphere — photos that make visitors hungry and excited to visit.</p>
+                <div class="block-used">
+                    <span class="block-tag">About</span>
+                    <span class="block-tag">Menu</span>
+                </div>
+                <div class="block-click-hint">👆 Click to see example</div>
+            </div>
+
+        </div>
+
+        <div class="blocks-callout">
+            <div class="callout-icon">💡</div>
+            <div class="callout-text">
+                <strong>Remember:</strong> Each page is built by combining these building blocks together. The <em>Home Page</em> might use a Hero + Navbar + Cards + Testimonials + Footer. Planning which blocks go where is just as important as planning the pages themselves!
+            </div>
+        </div>
+    </section>
+
+    <!-- Flow Summary -->
+    <section class="summary-section">
+        <h2 class="section-heading">User Journey Flows</h2>
+        <div class="journey-grid">
+
+            <div class="journey-card">
+                <div class="journey-number">01</div>
+                <h3>Browse & Discover</h3>
+                <div class="journey-flow">
+                    <span class="journey-step">Home</span>
+                    <span class="journey-arrow">→</span>
+                    <span class="journey-step">Menu</span>
+                    <span class="journey-arrow">→</span>
+                    <span class="journey-step">Category</span>
+                    <span class="journey-arrow">→</span>
+                    <span class="journey-step">Dish Detail</span>
+                </div>
+            </div>
+
+            <div class="journey-card">
+                <div class="journey-number">02</div>
+                <h3>Make a Reservation</h3>
+                <div class="journey-flow">
+                    <span class="journey-step">Home</span>
+                    <span class="journey-arrow">→</span>
+                    <span class="journey-step">Reservation</span>
+                    <span class="journey-arrow">→</span>
+                    <span class="journey-step">Fill Form</span>
+                    <span class="journey-arrow">→</span>
+                    <span class="journey-step">Confirmed ✅</span>
+                </div>
+            </div>
+
+            <div class="journey-card">
+                <div class="journey-number">03</div>
+                <h3>Order Online</h3>
+                <div class="journey-flow">
+                    <span class="journey-step">Home</span>
+                    <span class="journey-arrow">→</span>
+                    <span class="journey-step">Order</span>
+                    <span class="journey-arrow">→</span>
+                    <span class="journey-step">Cart</span>
+                    <span class="journey-arrow">→</span>
+                    <span class="journey-step">Checkout</span>
+                    <span class="journey-arrow">→</span>
+                    <span class="journey-step">Success 🎉</span>
+                </div>
+            </div>
+
+            <div class="journey-card">
+                <div class="journey-number">04</div>
+                <h3>Get in Touch</h3>
+                <div class="journey-flow">
+                    <span class="journey-step">Home</span>
+                    <span class="journey-arrow">→</span>
+                    <span class="journey-step">Contact</span>
+                    <span class="journey-arrow">→</span>
+                    <span class="journey-step">Send Message / Feedback</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Restaurant Website Flowchart &mdash; Site Architecture Plan</p>
+        <p class="footer-sub">Animation Flowchart Project</p>
+    </footer>
+
+    <!-- Block Preview Modal -->
+    <div class="modal-overlay" id="blockModal">
+        <div class="modal-container">
+            <button class="modal-close" id="modalClose">&times;</button>
+            <div class="modal-header">
+                <span class="modal-icon" id="modalIcon"></span>
+                <h2 class="modal-title" id="modalTitle"></h2>
+            </div>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
